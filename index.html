@@ -98,6 +98,37 @@ footer{max-width:1040px;margin:40px auto 0;padding-top:20px;border-top:1px solid
   gap:8px 22px;justify-content:center;color:var(--sec);font-size:14.5px}
 footer a{text-decoration:none;color:var(--link);font-weight:600}
 
+/* ── every screen it runs on: iPad across behind, the Duo open and the iPhone in front ─────── */
+.family{margin:0 auto 76px;text-align:center}
+.family h2{margin-bottom:6px}
+.trio{position:relative;width:min(1040px,100%);margin:34px auto 0;aspect-ratio:1000/452;container-type:inline-size}
+.dev{position:absolute;background:#0c0d0f;
+  box-shadow:0 40px 70px -30px rgba(20,40,20,.45),0 10px 24px -8px rgba(20,40,20,.22),inset 0 0 0 1.5px #3a3d42}
+.dev .scr{position:relative;overflow:hidden;background:#000;
+  background-image:linear-gradient(125deg,rgba(255,255,255,.07) 0%,rgba(255,255,255,0) 38%)}
+.dev .scr img{display:block;width:100%;height:100%;object-fit:cover}
+.ipad{left:25%;top:0;width:50%;padding:1.3cqw;border-radius:2.6cqw}
+.ipad .scr{aspect-ratio:2752/2064;border-radius:1.45cqw}
+/* the Duo open across (951 × 669 pt; 164.6 × 117.8 mm), its two halves folded a little toward you like a book, */
+.duo-open{right:15%;bottom:3.3%;width:29%;aspect-ratio:164.6/117.8;perspective:70cqw;background:none;box-shadow:none}
+.duo-open .half{position:absolute;top:0;bottom:0;width:50%;background:#0c0d0f;padding:.6cqw;
+  box-shadow:0 34px 60px -28px rgba(20,40,20,.5),inset 0 0 0 1.5px #3a3d42}
+.duo-open .half.l{left:0;padding-right:0;border-radius:1.7cqw 0 0 1.7cqw;transform-origin:100% 50%;transform:rotateY(19deg)}
+.duo-open .half.r{right:0;padding-left:0;border-radius:0 1.7cqw 1.7cqw 0;transform-origin:0 50%;transform:rotateY(-19deg)}
+.duo-open .half .scr{width:100%;height:100%;background-color:#000;background-image:var(--shot);background-size:200% 100%;background-repeat:no-repeat}
+.duo-open .half.l .scr{background-position:0 0;border-radius:1.15cqw 0 0 1.15cqw}
+.duo-open .half.r .scr{background-position:100% 0;border-radius:0 1.15cqw 1.15cqw 0}
+.duo-open .half .scr::after{content:"";position:absolute;inset:0;pointer-events:none}
+.duo-open .half.l .scr::after{background:linear-gradient(90deg,rgba(0,0,0,0) 55%,rgba(0,0,0,.16))}
+.duo-open .half.r .scr::after{background:linear-gradient(90deg,rgba(255,255,255,.10),rgba(255,255,255,0) 40%)}
+.iphone{left:15%;bottom:0;width:12.6%;padding:.45cqw;border-radius:1.85cqw}
+.iphone .scr{aspect-ratio:1206/2622;border-radius:1.5cqw}
+.iphone::after{content:"";position:absolute;left:50%;top:.78cqw;width:30%;height:1.08cqw;transform:translateX(-50%);border-radius:99px;background:#000}
+.names{display:flex;justify-content:center;gap:10px 28px;flex-wrap:wrap;margin:26px 0 0;padding:0;list-style:none;color:var(--sec);font-size:15px;font-weight:600}
+.names li{display:flex;align-items:center;gap:8px}
+.names svg{width:18px;height:18px;stroke:var(--accent);fill:none;stroke-width:1.8}
+@media (prefers-color-scheme:dark){.dev{box-shadow:0 40px 70px -30px rgba(0,0,0,.7),0 10px 24px -8px rgba(0,0,0,.5),inset 0 0 0 1.5px #3a3d42}}
+
 @media (max-width:860px){.features{grid-template-columns:repeat(2,1fr)}}
 @media (max-width:640px){
   .hero{height:max(100svh,1000px)}
@@ -136,6 +167,20 @@ footer a{text-decoration:none;color:var(--link);font-weight:600}
 
 <section class="below">
   <div class="wrap">
+    <div class="family">
+      <h2>Made for iPhone, iPad and iPhone Duo</h2>
+      <p class="lede">Every screen gets its own layout, and your feeds, pages and bookmarks follow you between them through iCloud.</p>
+      <div class="trio" role="img" aria-label="Mango on iPhone Duo, iPad and iPhone">
+        <div class="dev ipad"><div class="scr"></div></div>
+        <div class="dev duo-open" style="--shot:url(assets/shots/duo-open.webp)"><div class="half l"><div class="scr"></div></div><div class="half r"><div class="scr"></div></div></div>
+        <div class="dev iphone"><div class="scr"><picture><source srcset="assets/shots/02-nasa-dark.webp" media="(prefers-color-scheme: dark)"><img src="assets/shots/01-news-light.webp" alt=""></picture></div></div>
+      </div>
+      <ul class="names">
+        <li><svg viewBox="0 0 24 24"><rect x="7" y="2.5" width="10" height="19" rx="2.6"/></svg>iPhone</li>
+        <li><svg viewBox="0 0 24 24"><rect x="3" y="4.5" width="18" height="15" rx="2.2"/></svg>iPad</li>
+        <li><svg viewBox="0 0 24 24"><rect x="2.5" y="5" width="19" height="14" rx="2.2"/><path d="M12 5v14"/></svg>iPhone Duo</li>
+      </ul>
+    </div>
     <h2>Made for reading</h2>
     <p class="lede">Everything you follow, in one calm place.</p>
     <div class="features">
@@ -207,9 +252,9 @@ var ART={
   "phone-night":{px:[1320,2873],node:[660,423],pre:"phone-night",perPx:394,
     leaves:[["phone-night-leaf1",832,318,251,149,834,459],["phone-night-leaf2",917,529,211,236,923,533],["phone-night-leaf3",936,439,270,123,938,498]]}
 };
-var SHOTS=["01-news-light","02-nasa-dark","03-reader-npr","04-appearance","05-tinted-bbc","06-cards-business","07-reader-verge","08-floating-green","09-add-feed"];
-var ALT=["Feeds as cards, light theme","Feeds as cards, dark theme","The reader","The Appearance panel","Tinted feed headers",
-         "Rounded cards","The reader, dark","Floating controls","Add Feed"];
+var SHOTS=["01-news-light","03-reader-npr","02-nasa-dark","04-appearance","11-cards-pink","05-tinted-bbc","10-reader-ars-pink","06-cards-business","07-reader-verge","09-add-feed"];
+var ALT=["Feeds as cards, light theme","The reader","Feeds as cards, dark theme","The Appearance panel","Rounded cards in a rose theme",
+         "Tinted feed headers","The reader in a rose theme","Rounded cards, dark","The reader, dark","Add Feed"];
 function cloudSVG(night){
   var a=night?["#3a4a6e","#3a4a6e","#26324f"]:["#fff","#fff","#e3eef7"],id="cg"+(night?"n":"d");
   return '<svg viewBox="0 0 144 54" width="100%" height="100%"><defs><linearGradient id="'+id+'" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="'+a[0]+'"/><stop offset=".75" stop-color="'+a[1]+'"/><stop offset="1" stop-color="'+a[2]+'"/></linearGradient></defs>'+
@@ -313,7 +358,7 @@ function layout(){
   if(!phones.length){
     SHOTS.forEach(function(n,i){
       var d=document.createElement("div");d.className="phone";
-      d.innerHTML='<img src="assets/shots/'+n+'.webp" alt="'+ALT[i]+'" loading="'+(i<3||i>6?"eager":"lazy")+'" draggable="false">';
+      d.innerHTML='<img src="assets/shots/'+n+'.webp" alt="'+ALT[i]+'" loading="'+(i<3||i>7?"eager":"lazy")+'" draggable="false">';
       car.appendChild(d);phones.push(d);
       var b=document.createElement("button");b.type="button";b.setAttribute("aria-label",ALT[i]);
       b.addEventListener("click",function(){go(i,true);});dots.appendChild(b);

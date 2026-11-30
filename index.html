@@ -2,50 +2,354 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Mango — Support</title>
-<meta name="description" content="Support for Mango, the RSS reader for iPhone and iPad.">
-<link rel="stylesheet" href="style.css">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Mango — A beautiful RSS reader for iPhone and iPad</title>
+<meta name="description" content="Mango is a beautiful RSS reader for iPhone and iPad: your feeds as picture cards, a calm reader, full articles, themes, iCloud sync and no tracking.">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#d9e8f3" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0e1326" media="(prefers-color-scheme: dark)">
 <link rel="icon" type="image/png" href="favicon.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
+<style>
+:root{
+  --font:-apple-system,"SF Pro Display","SF Pro Text",Inter,system-ui,"Helvetica Neue",Arial,sans-serif;
+  --ink:#1d2a22; --sec:#4f5d55; --glass:rgba(255,255,255,.62); --glass-line:rgba(255,255,255,.78); --glass-shadow:rgba(30,50,20,.35);
+  --page:#eef3e6; --page-top:#cfe0b5; --card:#ffffff; --card-shadow:rgba(30,60,20,.22); --accent:#e8891c; --accent-soft:#fdeeda; --link:#2f6b2a;
+}
+@media (prefers-color-scheme:dark){
+  :root{
+    --ink:#eef0f7; --sec:#a9b1c7; --glass:rgba(22,30,56,.6); --glass-line:rgba(255,255,255,.14); --glass-shadow:rgba(0,0,0,.55);
+    --page:#0f1528; --page-top:#16203a; --card:#19223d; --card-shadow:rgba(0,0,0,.5); --accent:#f4a340; --accent-soft:rgba(244,163,64,.16); --link:#f4b25e;
+  }
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--page);color:var(--ink);font-family:var(--font);-webkit-font-smoothing:antialiased}
+a{color:inherit}
+
+/* ── the grove: the About screen's painting, cut to the window ─────────────────────────── */
+.hero{position:relative;overflow:hidden;height:max(100svh,1000px)}
+.stage{position:absolute;left:0;top:0}
+.stage img{position:absolute;display:block;user-select:none;-webkit-user-drag:none;pointer-events:none}
+.stage .full{left:0;top:0;width:100%;height:100%}
+.sky-fx{position:absolute;inset:0;pointer-events:none}
+.cloud{position:absolute;left:0;top:0;animation:drift linear infinite;will-change:transform}
+@keyframes drift{from{transform:translateX(var(--from))}to{transform:translateX(var(--to))}}
+.star{position:absolute;border-radius:50%;background:#fff8e6;animation:twinkle var(--p) ease-in-out infinite alternate;animation-delay:var(--ph)}
+.star.big{box-shadow:0 0 6px 1px rgba(255,246,214,.55)}
+@keyframes twinkle{from{opacity:.25}to{opacity:.95}}
+.moon{position:absolute;width:170px;height:170px;margin:-85px 0 0 -85px;pointer-events:none}
+.leaf{transform-origin:var(--px) var(--py);animation:sway var(--d,6s) ease-in-out infinite alternate}
+@keyframes sway{from{transform:rotate(calc(var(--a,2deg) * -1))}to{transform:rotate(var(--a,2deg))}}
+.mango{position:absolute;transform-origin:45.66% 6.5%;animation:hang 7s ease-in-out infinite alternate}
+.mango img{position:absolute;left:0;width:100%}
+.mango .fruit{filter:drop-shadow(0 calc(var(--k) * 47px) calc(var(--k) * 34px) rgba(60,40,0,.28))}
+.mango .blade{transform-origin:50.19% 9.34%;animation:flutter 2.3s ease-in-out infinite alternate}
+@keyframes hang{from{transform:rotate(-1.2deg)}to{transform:rotate(1.2deg)}}
+@keyframes flutter{from{transform:rotate(-1.5deg)}to{transform:rotate(1.5deg)}}
+.night .mango .fruit{filter:drop-shadow(0 calc(var(--k) * 47px) calc(var(--k) * 34px) rgba(0,0,0,.45))}
+.firefly{position:absolute;width:5px;height:5px;border-radius:50%;background:#fff6b0;
+  box-shadow:0 0 8px 3px rgba(255,236,120,.65);animation:fly var(--d) ease-in-out infinite alternate,glow var(--g) ease-in-out infinite alternate;pointer-events:none}
+@keyframes fly{from{transform:translate(0,0)}to{transform:translate(var(--dx),var(--dy))}}
+@keyframes glow{0%,30%{opacity:.1}100%{opacity:1}}
+
+/* ── the screenshots, where About's rows were ──────────────────────────────────────────── */
+.carousel{position:absolute;left:0;right:0;perspective:1600px;touch-action:pan-y;cursor:grab;user-select:none}
+.carousel:active{cursor:grabbing}
+.phone{position:absolute;left:50%;top:0;border-radius:calc(var(--pw) * .145);background:#0c0d0f;
+  padding:calc(var(--pw) * .034);box-shadow:0 30px 60px -18px rgba(10,20,10,.5),0 8px 20px rgba(10,20,10,.2),inset 0 0 0 1.5px #3a3d42;
+  transition:transform .75s cubic-bezier(.22,.8,.2,1),opacity .75s,filter .75s;will-change:transform}
+.phone img{display:block;width:100%;height:100%;object-fit:cover;border-radius:calc(var(--pw) * .118);pointer-events:none}
+.phone::after{content:"";position:absolute;left:50%;top:calc(var(--pw) * .058);width:30%;height:calc(var(--pw) * .085);
+  transform:translateX(-50%);border-radius:99px;background:#000}
+.dots{position:absolute;left:0;right:0;display:flex;justify-content:center;gap:9px}
+.dots button{width:8px;height:8px;padding:0;border:0;border-radius:99px;background:rgba(255,255,255,.55);
+  box-shadow:0 1px 3px rgba(0,0,0,.25);cursor:pointer;transition:width .3s,background .3s}
+.dots button[aria-current="true"]{width:22px;background:#fff}
+
+/* ── get it ───────────────────────────────────────────────────────────────────────────── */
+.cta{position:absolute;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:16px;
+  padding:12px 14px 12px 12px;border-radius:26px;background:var(--glass);border:1px solid var(--glass-line);
+  -webkit-backdrop-filter:blur(18px) saturate(1.4);backdrop-filter:blur(18px) saturate(1.4);
+  box-shadow:0 12px 34px -10px var(--glass-shadow);white-space:nowrap}
+.cta .icon{width:64px;height:64px;border-radius:23%;box-shadow:0 2px 8px rgba(0,0,0,.2)}
+.cta h1{margin:0;font-size:26px;line-height:1.05;letter-spacing:-.02em;font-weight:700}
+.cta p{margin:3px 0 0;font-size:14.5px;color:var(--sec)}
+.badge{display:inline-flex;align-items:center;height:52px;padding:0 20px;border-radius:13px;background:#000;color:#fff;
+  text-decoration:none;margin-left:6px;box-shadow:inset 0 0 0 1px #a6a6a6}
+.badge span{display:flex;flex-direction:column;line-height:1}
+.badge small{font-size:10.5px;letter-spacing:.01em}
+.badge b{font-size:21px;font-weight:600;letter-spacing:-.01em;margin-top:2px}
+
+/* ── what it does ─────────────────────────────────────────────────────────────────────── */
+.below{background:linear-gradient(var(--page-top),var(--page) 110px);padding:64px 20px 44px}
+.below .wrap{max-width:1040px;margin:0 auto}
+.below h2{font-size:30px;margin:0 0 6px;letter-spacing:-.02em;text-align:center}
+.below .lede{margin:0 auto 30px;text-align:center;color:var(--sec);font-size:17px;max-width:560px;line-height:1.45}
+.features{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.feature{background:var(--card);border-radius:20px;padding:20px 20px 22px;box-shadow:0 1px 0 rgba(0,0,0,.04),0 10px 26px -16px var(--card-shadow)}
+.feature .ic{width:40px;height:40px;border-radius:11px;background:var(--accent-soft);display:grid;place-items:center;margin-bottom:12px}
+.feature .ic svg{width:22px;height:22px;stroke:var(--accent);fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.feature h3{margin:0 0 6px;font-size:17.5px;letter-spacing:-.01em;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.feature h3 em{font-style:normal;font-size:11.5px;font-weight:700;letter-spacing:.02em;color:var(--accent);background:var(--accent-soft);
+  padding:2px 7px;border-radius:99px}
+.feature p{margin:0;color:var(--sec);line-height:1.5;font-size:15.5px}
+.note{margin:22px auto 0;text-align:center;color:var(--sec);font-size:14px}
+footer{max-width:1040px;margin:40px auto 0;padding-top:20px;border-top:1px solid rgba(127,127,127,.2);display:flex;flex-wrap:wrap;
+  gap:8px 22px;justify-content:center;color:var(--sec);font-size:14.5px}
+footer a{text-decoration:none;color:var(--link);font-weight:600}
+
+@media (max-width:860px){.features{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:640px){
+  .hero{height:max(100svh,1000px)}
+  .cta{flex-wrap:wrap;justify-content:center;gap:10px 12px;padding:14px 16px 16px;border-radius:26px;width:calc(100% - 40px);max-width:360px;white-space:normal}
+  .cta .icon{width:52px;height:52px}
+  .cta > div{flex:1;min-width:0;text-align:left}
+  .cta h1{font-size:22px}
+  .cta p{font-size:13.5px}
+  .badge{margin:0;width:100%;justify-content:center;height:48px}
+  .features{grid-template-columns:1fr}
+  .below h2{font-size:26px}
+}
+@media (prefers-reduced-motion:reduce){
+  .cloud,.leaf,.mango,.mango .blade,.star,.firefly{animation:none}
+  .phone{transition:none}
+}
+</style>
 </head>
 <body>
-<main>
-  <header>
-    <img class="mark" src="mango-icon.png" width="52" height="52" alt="">
+<section class="hero" id="hero">
+  <div class="stage" id="stage"></div>
+  <div id="fireflies" aria-hidden="true"></div>
+  <div class="carousel" id="carousel" aria-roledescription="carousel" aria-label="Mango on iPhone"></div>
+  <div class="dots" id="dots" role="tablist" aria-label="Choose a screenshot"></div>
+  <div class="cta" id="cta">
+    <img class="icon" src="mango-icon.png" alt="">
     <div>
       <h1>Mango</h1>
-      <p class="sub">A beautiful RSS reader for iPhone and iPad</p>
+      <p>A beautiful RSS reader for iPhone and iPad</p>
     </div>
-  </header>
-
-  <div class="card">
-    <h2 style="margin-top:0">Get help</h2>
-    <p>Questions, bug reports or ideas? Email <a href="mailto:mangorssapp@gmail.com">mangorssapp@gmail.com</a> — every message is read.</p>
-    <p>It helps to include your device, your iOS version, and the version shown at the bottom of Settings in Mango.</p>
+    <a class="badge" href="https://apps.apple.com/app/id6787725125" aria-label="Download Mango on the App Store">
+      <span><small>Download on the</small><b>App Store</b></span>
+    </a>
   </div>
+</section>
 
-  <h2>Common questions</h2>
+<section class="below">
+  <div class="wrap">
+    <h2>Made for reading</h2>
+    <p class="lede">Everything you follow, in one calm place.</p>
+    <div class="features">
+      <div class="feature">
+        <div class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="7.5" height="7" rx="1.6"/><rect x="13.5" y="4" width="7.5" height="7" rx="1.6"/><rect x="3" y="13.5" width="7.5" height="7" rx="1.6"/><rect x="13.5" y="13.5" width="7.5" height="7" rx="1.6"/></svg></div>
+        <h3>Your feeds, as cards</h3>
+        <p>Every feed is a row of picture cards, grouped into pages you swipe between: News, Tech, whatever you like.</p>
+      </div>
+      <div class="feature">
+        <div class="ic"><svg viewBox="0 0 24 24"><path d="M4 5.5C6.5 4.5 9.5 4.5 12 6c2.5-1.5 5.5-1.5 8-.5v13c-2.5-1-5.5-1-8 .5-2.5-1.5-5.5-1.5-8-.5z"/><path d="M12 6v13.5"/></svg></div>
+        <h3>A calm reader</h3>
+        <p>Articles open in a clean reader with the font and size you choose, and the next story a swipe away.</p>
+      </div>
+      <div class="feature">
+        <div class="ic"><svg viewBox="0 0 24 24"><path d="M6 3.5h8l4 4V20a.5.5 0 0 1-.5.5h-11.5A.5.5 0 0 1 6 20z"/><path d="M14 3.5v4h4"/><path d="M9 12h6M9 15.5h6"/></svg></div>
+        <h3>Full articles <em>Mango Pro</em></h3>
+        <p>When a feed sends only a summary, Mango fetches the whole article from the publisher’s page. Try 50 free.</p>
+      </div>
+      <div class="feature">
+        <div class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5a8.5 8.5 0 0 0 0 17c1.2 0 1.6-1 1-2-.7-1.2.1-2.6 1.5-2.6h1.8a4.2 4.2 0 0 0 4.2-4.2"/><circle cx="8" cy="10" r="1"/><circle cx="12" cy="7.5" r="1"/><circle cx="16" cy="10" r="1"/></svg></div>
+        <h3>Make it yours <em>Mango Pro</em></h3>
+        <p>Light and dark themes for everyone. With Mango Pro: 20 color themes, a theme editor, fonts and app icons.</p>
+      </div>
+      <div class="feature">
+        <div class="ic"><svg viewBox="0 0 24 24"><path d="M12 4v11"/><path d="M7.5 10.5 12 15l4.5-4.5"/><path d="M5 19.5h14"/></svg></div>
+        <h3>Read offline <em>Mango Pro</em></h3>
+        <p>Download every article in one tap, or as they arrive, and read on a plane or underground.</p>
+      </div>
+      <div class="feature">
+        <div class="ic"><svg viewBox="0 0 24 24"><path d="M3.5 12s3-6 8.5-6 8.5 6 8.5 6-3 6-8.5 6-8.5-6-8.5-6z"/><path d="M4 20 20 4"/></svg></div>
+        <h3>Muted words</h3>
+        <p>Hide articles that mention things you’d rather not see. Mango Pro mutes as many words as you like.</p>
+      </div>
+      <div class="feature">
+        <div class="ic"><svg viewBox="0 0 24 24"><path d="M7 18.5h10a4 4 0 0 0 .6-7.95A6 6 0 0 0 6 9.5a4.5 4.5 0 0 0 1 9z"/></svg></div>
+        <h3>Synced with iCloud</h3>
+        <p>Your feeds, pages, bookmarks and what you’ve read follow you between iPhone and iPad. No sign-up.</p>
+      </div>
+      <div class="feature">
+        <div class="ic"><svg viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="7" height="7" rx="2"/><rect x="13.5" y="3.5" width="7" height="7" rx="2"/><rect x="3.5" y="13.5" width="17" height="7" rx="2"/></svg></div>
+        <h3>Widgets and sharing</h3>
+        <p>Headlines on your Home Screen, and Add to Mango from Safari’s share sheet to follow any site.</p>
+      </div>
+      <div class="feature">
+        <div class="ic"><svg viewBox="0 0 24 24"><path d="M12 3.5 19 6v5.5c0 4.4-3 7.8-7 9-4-1.2-7-4.6-7-9V6z"/><path d="m9 12 2.2 2.2L15.5 10"/></svg></div>
+        <h3>Private by design</h3>
+        <p>No accounts, no ads, no analytics, no tracking. Your reading stays on your devices and in your iCloud.</p>
+      </div>
+    </div>
+    <p class="note">Mango Pro is a one-time In-App Purchase.</p>
+    <footer>
+      <span>Questions, bugs or ideas? <a href="mailto:mangorssapp@gmail.com">mangorssapp@gmail.com</a></span>
+      <a href="privacy.html">Privacy Policy</a>
+    </footer>
+  </div>
+</section>
 
-  <p><strong>How do I add a feed?</strong><br>
-  Open Edit Feeds and tap Add Feed. Pick from the built-in library, search for a site, or paste a website or feed address.</p>
+<script>
+(function(){
+"use strict";
+// The About screen's paintings (MangoWelcomeTree.finalArt): the iPad's across for wide windows, the iPhone's for tall ones; night in Dark Mode.
+var ART={
+  "wide-day":{px:[2732,2049],node:[1366,480],pre:"wide",perPx:240,
+    leaves:[["wide-leaf1",1558,477,198,166,1560,479],["wide-leaf2",1713,225,348,206,1736,402],["wide-leaf3",1770,456,338,289,1782,460],["wide-leaf4",1891,344,403,156,1902,415]]},
+  "wide-night":{px:[2732,2049],node:[1366,475],pre:"wide-night",perPx:240,
+    leaves:[["wide-night-leaf1",1601,487,167,168,1608,492],["wide-night-leaf2",1746,213,321,194,1750,395],["wide-night-leaf3",1819,461,308,290,1830,470],["wide-night-leaf4",1917,344,368,147,1919,412]]},
+  "phone-day":{px:[1320,2873],node:[660,452],pre:"phone",perPx:394,
+    leaves:[["phone-leaf1",808,345,247,169,810,507],["phone-leaf3",872,527,255,313,874,530],["phone-leaf2",875,457,347,134,877,517]]},
+  "phone-night":{px:[1320,2873],node:[660,423],pre:"phone-night",perPx:394,
+    leaves:[["phone-night-leaf1",832,318,251,149,834,459],["phone-night-leaf2",917,529,211,236,923,533],["phone-night-leaf3",936,439,270,123,938,498]]}
+};
+var SHOTS=["01-news-light","02-nasa-dark","03-reader-npr","04-appearance","05-tinted-bbc","06-cards-business","07-reader-verge","08-floating-green","09-add-feed"];
+var ALT=["Feeds as cards, light theme","Feeds as cards, dark theme","The reader","The Appearance panel","Tinted feed headers",
+         "Rounded cards","The reader, dark","Floating controls","Add Feed"];
+function cloudSVG(night){
+  var a=night?["#3a4a6e","#3a4a6e","#26324f"]:["#fff","#fff","#e3eef7"],id="cg"+(night?"n":"d");
+  return '<svg viewBox="0 0 144 54" width="100%" height="100%"><defs><linearGradient id="'+id+'" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="'+a[0]+'"/><stop offset=".75" stop-color="'+a[1]+'"/><stop offset="1" stop-color="'+a[2]+'"/></linearGradient></defs>'+
+    '<path fill="url(#'+id+')" d="M4 54 L124 54 C138 54 144 38 132 30 C130 16 110 10 100 20 C94 2 64 0 56 18 C44 10 26 16 26 30 C10 28 0 40 6 48 C8 52 4 54 4 54 Z"/></svg>';
+}
+var MOON='<svg viewBox="0 0 170 170" width="100%" height="100%"><defs><radialGradient id="mh"><stop offset="0" stop-color="#fff6d6" stop-opacity=".3"/><stop offset=".45" stop-color="#fff6d6" stop-opacity=".12"/><stop offset="1" stop-color="#fff6d6" stop-opacity="0"/></radialGradient>'+
+  '<filter id="mb" x="-1" y="-1" width="3" height="3"><feGaussianBlur stdDeviation="5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>'+
+  '<mask id="mc"><circle cx="85" cy="85" r="17" fill="#fff"/><circle cx="77" cy="82" r="17" fill="#000"/></mask></defs>'+
+  '<circle cx="85" cy="85" r="85" fill="url(#mh)"/><g transform="rotate(-18 85 85)" filter="url(#mb)"><circle cx="85" cy="85" r="17" fill="#f4ebcf" mask="url(#mc)"/></g></svg>';
 
-  <p><strong>Can I bring my feeds from another reader?</strong><br>
-  Yes. Export an OPML file from your old reader, then import it in Mango from Settings › Data.</p>
+var hero=document.getElementById("hero"),stage=document.getElementById("stage"),car=document.getElementById("carousel"),
+    dots=document.getElementById("dots"),cta=document.getElementById("cta"),ff=document.getElementById("fireflies");
+var dark=matchMedia("(prefers-color-scheme: dark)"),current=null,idx=0,timer=null,phones=[];
 
-  <p><strong>Do my feeds sync between my devices?</strong><br>
-  Yes, through your own iCloud account, when you're signed in to iCloud on each device. There's no Mango account.</p>
+// fixed stars, seeded as the app seeds them
+var STARS=(function(){var s=7n,out=[];function next(){s=(s*6364136223846793005n+1442695040888963407n)&((1n<<64n)-1n);return Number(s>>11n)/Math.pow(2,53);}
+  for(var i=0;i<46;i++)out.push([next(),next(),next()>.82?1.3:1,2.4+next()*2.2,next()*6.283]);return out;})();
 
-  <p><strong>I bought Mango Pro on another device. How do I get it back?</strong><br>
-  Open Get Mango Pro in Settings and tap Restore Purchases, signed in with the same Apple Account you bought it with.</p>
+function build(key){
+  var a=ART[key],night=key.indexOf("night")>0,pw=a.px[0],ph=a.px[1],kind=key.split("-")[0];
+  current=key;stage.innerHTML="";hero.classList.toggle("night",night);
+  function pct(v,of){return (v/of*100)+"%";}
+  var h='<img class="full" src="assets/art/'+a.pre+'-sky.webp" alt="">'+
+        '<div class="sky-fx" id="skyfx"></div>'+
+        '<img class="full" src="assets/art/'+a.pre+'-land.webp" alt="">'+
+        '<img class="full" src="assets/art/'+a.pre+'-tree.webp" alt="">';
+  a.leaves.forEach(function(l,i){
+    h+='<img class="leaf" src="assets/art/'+l[0]+'.webp" alt="" style="left:'+pct(l[1],pw)+';top:'+pct(l[2],ph)+
+      ';width:'+pct(l[3],pw)+';height:'+pct(l[4],ph)+';--px:'+pct(l[5]-l[1],l[3])+';--py:'+pct(l[6]-l[2],l[4])+';--d:'+(5.2+i*1.3)+'s;--a:'+(2.2+i*.5)+'deg">';
+  });
+  // the hanging mango (Final's): fruit, leaf, its glint, then the wooden stem over the petiole; at night the painting's own shade
+  var stem=night?"mango-stem-night-"+kind:"mango-stem",leaf=night?"mango-leaf-night-"+kind:"mango-leaf",glint=night?"mango-glint-night":"mango-glint";
+  h+='<div class="mango" id="mango">'+
+     '<img class="fruit" src="assets/art/'+(night?"mango-fruit-night":"mango-fruit")+'.webp" alt="" style="top:12.31%;height:87.69%">'+
+     '<div class="blade" style="position:absolute;left:0;top:12.31%;width:100%;height:87.69%"><img src="assets/art/'+leaf+'.webp" alt="" style="top:0;height:100%"><img src="assets/art/'+glint+'.webp" alt="" style="top:0;height:100%"></div>'+
+     '<img src="assets/art/'+stem+'.webp" alt="" style="top:0;height:100%">'+
+     (night?'<img src="assets/art/mango-rim-night.webp" alt="" style="top:0;height:100%">':'')+'</div>';
+  stage.innerHTML=h;
+  ff.innerHTML="";
+  if(night){for(var i=0;i<9;i++){var f=document.createElement("div");f.className="firefly";ff.appendChild(f);}}
+}
 
-  <p><strong>Why do some articles open as a web page?</strong><br>
-  Mango shows most articles in its own reader. When a site's page can't be shown that way, Mango opens the original page instead.</p>
+function layout(){
+  var W=hero.clientWidth,H=hero.clientHeight,night=dark.matches,key=(W/H<0.72?"phone":"wide")+(night?"-night":"-day");
+  if(key!==current) build(key);
+  var a=ART[key],pw=a.px[0],ph=a.px[1];
+  var s=Math.max(W/pw,H/ph),sw=pw*s,sh=ph*s;
+  var left=Math.min(0,Math.max(W-sw,W/2-a.node[0]*s)),top=H-sh;   // the mango over the middle; the grass at the bottom
+  stage.style.width=sw+"px";stage.style.height=sh+"px";stage.style.left=left+"px";stage.style.top=top+"px";
+  var ny=top+a.node[1]*s;
 
-  <nav>
-    <a href="privacy.html">Privacy Policy</a>
-    <a href="mailto:mangorssapp@gmail.com">Contact</a>
-  </nav>
-</main>
+  // the hanging mango (MangoBranchArt: 480 × 513 canvas, the stem's 72 px above it, the node at 219.16, −34)
+  var side=Math.min(a.perPx*s,W<640?128:9999),k=side/513,m=document.getElementById("mango");
+  m.style.width=480*k+"px";m.style.height=585*k+"px";m.style.setProperty("--k",k);
+  m.style.left=(a.node[0]*s-219.16*k)+"px";m.style.top=(a.node[1]*s-38*k)+"px";
+  var mangoBottom=ny+(585-38)*k;
+
+  // the sky: stars and the moon by night, then the four clouds (MangoAboutGrove.cloudSpots), behind the hills
+  var fx=document.getElementById("skyfx");fx.innerHTML="";
+  if(key.indexOf("night")>0){
+    var sh2=ny+120,sk=W>=600?1.4:1,hs="";
+    STARS.forEach(function(st){var r=st[2]*sk;
+      hs+='<div class="star'+(st[2]>1?" big":"")+'" style="left:'+(st[0]*W-r-left)+'px;top:'+(18+st[1]*(sh2-18)-r-top)+'px;width:'+(r*2)+'px;height:'+(r*2)+'px;--p:'+st[3].toFixed(2)+'s;--ph:-'+st[4].toFixed(2)+'s"></div>';});
+    var mk=W>=600?1.25:1;
+    hs+='<div class="moon" style="left:'+(W*0.82-left)+'px;top:'+(ny*0.63+6-top)+'px;transform:scale('+mk+')">'+MOON+'</div>';
+    fx.insertAdjacentHTML("beforeend",hs);
+  }
+  var cs=Math.min(W,600)/393,spots=[[18/393,90/215,.95,.8],[262/393,220/215,.62,.8],[222/393,54/215,1.15,1.2],[-34/393,262/215,.7,1.2]];
+  var span=W+360,isNight=key.indexOf("night")>0;
+  spots.forEach(function(sp){
+    var c=document.createElement("div");c.className="cloud";c.innerHTML=cloudSVG(isNight);
+    var cw=144*sp[2]*cs,chh=54*sp[2]*cs,speed=sp[3]*14;
+    c.style.width=cw+"px";c.style.height=chh+"px";c.style.opacity=isNight?.5:1;
+    c.style.filter=isNight?"blur(1.2px)":"blur(1.2px) drop-shadow(0 6px 10px rgba(110,140,180,.28))";
+    var x0=(sp[0]*W+180)%span-180;
+    c.style.top=(sp[1]*ny+22-top)+"px";
+    c.style.setProperty("--from",(x0-left)+"px");c.style.setProperty("--to",(x0+span-left)+"px");
+    var dur=span/speed;c.style.animationDuration=dur+"s";c.style.animationDelay=(-((x0+180)/span)*dur)+"s";
+    c.style.setProperty("--from",(-180-left)+"px");c.style.setProperty("--to",(W+180-left)+"px");
+    fx.appendChild(c);
+  });
+
+  // fireflies down in the grass (night)
+  Array.prototype.forEach.call(ff.children,function(f,i){
+    var r=function(n){var x=Math.sin(i*12.9898+n*78.233)*43758.5453;return x-Math.floor(x);};
+    f.style.left=(r(1)*W)+"px";f.style.top=(H-30-r(2)*H*0.14)+"px";
+    f.style.setProperty("--d",(5+r(3)*5)+"s");f.style.setProperty("--g",(1.6+r(4)*2.4)+"s");
+    f.style.setProperty("--dx",((r(5)-.5)*80)+"px");f.style.setProperty("--dy",((r(6)-.5)*50)+"px");
+    f.style.animationDelay=(-r(7)*6)+"s,"+(-r(8)*3)+"s";
+  });
+
+  // get it, at the foot of the window
+  var ctaH=cta.offsetHeight,ctaTop=H-ctaH-(W>=600?40:24);
+  cta.style.top=ctaTop+"px";
+
+  // the screenshots fill what is left between the mango and the card
+  var gapTop=W>=600?26:16,dotsH=30,availTop=mangoBottom+gapTop,availH=ctaTop-availTop-dotsH-(W>=600?20:12);
+  var phH=Math.max(260,Math.min(availH,640));if(W<640)phH=Math.min(phH,W*0.64/0.4807);var phW=phH*0.4807;
+  car.style.top=availTop+"px";car.style.height=phH+"px";car.style.setProperty("--pw",phW+"px");
+  dots.style.top=(availTop+phH+14)+"px";
+  if(!phones.length){
+    SHOTS.forEach(function(n,i){
+      var d=document.createElement("div");d.className="phone";
+      d.innerHTML='<img src="assets/shots/'+n+'.webp" alt="'+ALT[i]+'" loading="'+(i<3||i>6?"eager":"lazy")+'" draggable="false">';
+      car.appendChild(d);phones.push(d);
+      var b=document.createElement("button");b.type="button";b.setAttribute("aria-label",ALT[i]);
+      b.addEventListener("click",function(){go(i,true);});dots.appendChild(b);
+    });
+  }
+  phones.forEach(function(p){p.style.width=phW+"px";p.style.height=phH+"px";p.style.marginLeft=(-phW/2)+"px";});
+  place();
+}
+
+function place(){
+  var n=phones.length,W=hero.clientWidth,step=W>=900?0.78:(W>=600?0.7:0.62);
+  phones.forEach(function(p,i){
+    var o=i-idx; if(o>n/2)o-=n; if(o<-n/2)o+=n;
+    var ao=Math.abs(o),sc=ao===0?1:(ao===1?.84:.7),ry=o===0?0:(o<0?14:-14);
+    p.style.transform="translateX("+(o*step*100)+"%) scale("+sc+") rotateY("+ry+"deg)";
+    p.style.zIndex=10-ao;p.style.opacity=ao<=2?(ao===2?.55:1):0;
+    p.style.filter=ao===0?"none":"saturate(.85) brightness(.93)";
+    p.setAttribute("aria-hidden",ao===0?"false":"true");
+  });
+  Array.prototype.forEach.call(dots.children,function(b,i){b.setAttribute("aria-current",i===idx?"true":"false");});
+}
+function go(i,user){idx=(i+phones.length)%phones.length;place();if(user)restart();}
+function restart(){clearInterval(timer);if(!matchMedia("(prefers-reduced-motion: reduce)").matches)timer=setInterval(function(){go(idx+1);},3800);}
+
+// swipe and drag; arrow keys
+var sx=null;
+car.addEventListener("pointerdown",function(e){sx=e.clientX;});
+window.addEventListener("pointerup",function(e){if(sx===null)return;var dx=e.clientX-sx;sx=null;if(Math.abs(dx)>30)go(idx+(dx<0?1:-1),true);});
+document.addEventListener("keydown",function(e){if(e.key==="ArrowRight")go(idx+1,true);if(e.key==="ArrowLeft")go(idx-1,true);});
+document.addEventListener("visibilitychange",function(){if(document.hidden)clearInterval(timer);else restart();});
+
+window.addEventListener("resize",layout);
+if(dark.addEventListener)dark.addEventListener("change",layout);
+layout();restart();
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(layout);
+})();
+</script>
 </body>
 </html>

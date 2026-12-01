@@ -10,6 +10,8 @@
 <meta name="theme-color" content="#0e1326" media="(prefers-color-scheme: dark)">
 <link rel="icon" type="image/png" href="favicon.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preload" as="image" href="assets/art/wide-day-gf.webp" fetchpriority="high" media="(prefers-color-scheme: light) and (min-aspect-ratio: 18/25)">
+<link rel="preload" as="image" href="assets/art/wide-day-tree.webp" fetchpriority="high" media="(prefers-color-scheme: light) and (min-aspect-ratio: 18/25)">
 <style>
 :root{
   --font:-apple-system,"SF Pro Display","SF Pro Text",Inter,system-ui,"Helvetica Neue",Arial,sans-serif;
@@ -27,7 +29,9 @@ html,body{margin:0;background:var(--page);color:var(--ink);font-family:var(--fon
 a{color:inherit}
 
 /* ── the grove: the About screen's painting, cut to the window ─────────────────────────── */
-.hero{position:relative;overflow:hidden;height:max(100svh,1000px)}
+.hero.asleep *{animation-play-state:paused!important}
+.hero{position:relative;overflow:hidden;height:max(100svh,1000px);background:linear-gradient(180deg,#a7cdf4 0%,#cfe1f4 34%,#f2e6df 52%,#c9d9b4 66%,#8fbb5e 100%)}
+@media (prefers-color-scheme:dark){.hero{background:linear-gradient(180deg,#0b1430 0%,#17244a 50%,#1c2a3e 66%,#16301f 100%)}}
 .stage{position:absolute;left:0;top:0}
 .stage img{position:absolute;display:block;user-select:none;-webkit-user-drag:none;pointer-events:none}
 .stage .full{left:0;top:0;width:100%;height:100%}
@@ -177,8 +181,8 @@ footer a{text-decoration:none;color:var(--link);font-weight:600}
       <p class="lede">Mango syncs via iCloud so you can pick up right where you left off across your devices.</p>
       <div class="trio" role="img" aria-label="Mango on iPhone Duo, iPad and iPhone">
         <div class="dev ipad"><div class="scr"></div></div>
-        <div class="dev duo-open" style="--shot:url(assets/shots/duo-open.webp)"><div class="half l"><div class="scr"></div></div><div class="half r"><div class="scr"></div></div></div>
-        <div class="dev iphone"><div class="scr"><picture><source srcset="assets/shots/02-nasa-dark.webp" media="(prefers-color-scheme: dark)"><img src="assets/shots/01-news-light.webp" alt=""></picture></div></div>
+        <div class="dev duo-open" data-shot="assets/shots/duo-open.webp"><div class="half l"><div class="scr"></div></div><div class="half r"><div class="scr"></div></div></div>
+        <div class="dev iphone"><div class="scr"><picture><source srcset="assets/shots/02-nasa-dark.webp" media="(prefers-color-scheme: dark)"><img src="assets/shots/01-news-light.webp" alt="" loading="lazy" decoding="async"></picture></div></div>
       </div>
       <ul class="names">
         <li><svg viewBox="0 0 24 24"><rect x="7" y="2.5" width="10" height="19" rx="2.6"/></svg>iPhone</li>
@@ -245,7 +249,7 @@ footer a{text-decoration:none;color:var(--link);font-weight:600}
 var ART={
   "wide-day":{px:[1586,992],node:[793,228],pre:"wide",perPx:105,
     // the four leaves on the branch tip's twigs, each swaying from where its petiole leaves the stalk (left, top, width, height, then that point);
-    // the stalks themselves — the twig's own brown turning green into each petiole — are painted into wide-day-gf.png
+    // the stalks themselves — the twig's own brown turning green into each petiole — are painted into wide-day-gf.webp
     leaves:[["wide-day-tip-leaf1",933,95,186,127,951.92,188.03],["wide-day-tip-leaf2",1045,136,218,92,1063.5,194.84],["wide-day-tip-leaf3",989,196,129,125,1006.69,227.73],["wide-day-tip-leaf4",870,219,140,141,886.22,240.65]]},
   "wide-night":{px:[2732,2049],node:[1366,475],pre:"wide-night",perPx:240,
     leaves:[["wide-night-leaf1",1601,487,167,168,1608,492],["wide-night-leaf2",1746,213,321,194,1750,395],["wide-night-leaf3",1819,461,308,290,1830,470],["wide-night-leaf4",1917,344,368,147,1919,412]]},
@@ -281,7 +285,7 @@ function build(key){
   function pct(v,of){return (v/of*100)+"%";}
   var gfDay=key==="wide-day";
   var h=gfDay
-    ? '<img class="full" src="assets/art/wide-day-gf.png" alt=""><div class="sky-fx" id="skyfx"></div><img src="assets/art/wide-day-tree.webp" alt="" style="left:0;top:0;width:67.2131%;height:46.9758%">'
+    ? '<img class="full" src="assets/art/wide-day-gf.webp" alt=""><div class="sky-fx" id="skyfx"></div><img src="assets/art/wide-day-tree.webp" alt="" style="left:0;top:0;width:67.2131%;height:46.9758%">'
     : '<img class="full" src="assets/art/'+a.pre+'-sky.webp" alt=""><div class="sky-fx" id="skyfx"></div><img class="full" src="assets/art/'+a.pre+'-land.webp" alt=""><img class="full" src="assets/art/'+a.pre+'-tree.webp" alt="">';
   a.leaves.forEach(function(l,i){
     h+='<span class="leaf-pin" style="left:'+pct(l[5],pw)+';top:'+pct(l[6],ph)+
@@ -383,7 +387,7 @@ function layout(){
   if(!phones.length){
     SHOTS.forEach(function(n,i){
       var d=document.createElement("div");d.className="phone";
-      d.innerHTML='<img src="assets/shots/'+n+'.webp" alt="'+ALT[i]+'" loading="'+(i<3||i>7?"eager":"lazy")+'" draggable="false">';
+      d.innerHTML='<img data-src="assets/shots/'+n+'.webp" alt="'+ALT[i]+'" decoding="async" draggable="false">';
       car.appendChild(d);phones.push(d);
       var b=document.createElement("button");b.type="button";b.setAttribute("aria-label",ALT[i]);
       b.addEventListener("click",function(){go(i,true);});dots.appendChild(b);
@@ -402,6 +406,7 @@ function place(){
     p.style.zIndex=10-ao;p.style.opacity=ao<=2?(ao===2?.55:1):0;
     p.style.filter=ao===0?"none":"saturate(.85) brightness(.93)";
     p.setAttribute("aria-hidden",ao===0?"false":"true");
+    var im=p.firstChild; if((ao<=2||o===3)&&im&&im.dataset.src){im.src=im.dataset.src;delete im.dataset.src;}
   });
   Array.prototype.forEach.call(dots.children,function(b,i){b.setAttribute("aria-current",i===idx?"true":"false");});
 }
@@ -441,7 +446,14 @@ function leafTurn(i,L,t,abs){
     turn+=10*push*(w+hit)+5.5*w*Math.sin(TAU*(.85+.11*(i%4))*g+phase)+1.3*w*Math.sin(TAU*(6.4+.5*(i%3))*g+i);}
   return turn;}
 function gust(now){if(gustAt!==null){var t=now-gustAt;if(t>.55&&t<2.2){gustAt=now-.55;return;}}gustAt=now;}
+// v-site — the scene sleeps while it is scrolled out of sight (no wind, no drifting clouds), and wakes where it was
+var heroOn=true,rafId=0;
+if("IntersectionObserver" in window){
+  new IntersectionObserver(function(es){heroOn=es[0].isIntersecting;hero.classList.toggle("asleep",!heroOn);
+    if(heroOn&&!rafId)rafId=requestAnimationFrame(frame);}).observe(hero);
+}
 function frame(ms){
+  rafId=0;if(!heroOn)return;
   var now=ms/1000,t=gustAt===null?null:now-gustAt;if(t!==null&&t>4.5){gustAt=null;t=null;}
   if(!nextAuto)nextAuto=now+5+Math.random()*4;
   if(now>nextAuto){gust(now);nextAuto=now+8+Math.random()*7;}
@@ -451,10 +463,14 @@ function frame(ms){
     if(pin)pin.style.transform="rotate("+fruitTurn(t,now).toFixed(3)+"deg)";
     if(bl)bl.style.transform="rotate("+bladeTurn(t,now).toFixed(3)+"deg)";
   }
-  requestAnimationFrame(frame);
+  rafId=requestAnimationFrame(frame);
 }
 hero.addEventListener("click",function(e){if(!e.target.closest("#carousel,#cta,#dots,a,button"))gust(performance.now()/1000);});
-requestAnimationFrame(frame);
+rafId=requestAnimationFrame(frame);
+(function(){var duo=document.querySelector(".duo-open[data-shot]");if(!duo)return;
+  function show(){duo.style.setProperty("--shot","url("+duo.dataset.shot+")");}
+  if(!("IntersectionObserver" in window))return show();
+  var io=new IntersectionObserver(function(es){if(es[0].isIntersecting){show();io.disconnect();}},{rootMargin:"300px 0px"});io.observe(duo);})();
 layout();restart();
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(layout);
 })();
